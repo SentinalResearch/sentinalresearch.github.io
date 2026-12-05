@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Sentinal Research</title>
+<meta name="description" content="Reproducibility of inference-time results, KV-cache systems and LLM evaluation.">
+<link rel="canonical" href="https://sentinalresearch.com/research.html">
+<meta property="og:title" content="Research — Sentinal Research">
+<meta property="og:description" content="Reproducibility of inference-time results, KV-cache systems and LLM evaluation.">
+<meta property="og:image" content="https://sentinalresearch.com/assets/og-research.png">
+<meta property="og:url" content="https://sentinalresearch.com/research.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/favicon-research.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.u:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #3d5afe;outline-offset:2px}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:24px;align-items:baseline}
+.blend{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+@media(max-width:860px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hide-s{display:none!important}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: {{bg}}; color: {{t1}}; font-family: Archivo, system-ui, sans-serif; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-x: clip; transition: background .5s, color .5s">
+<section style="position: relative; height: 760px; overflow: hidden">
+<nav aria-label="Main" style="position: absolute; left: 32px; top: 28px; z-index: 2; display: flex; flex-direction: column; gap: 10px; opacity: {{fadeA}}; transition: opacity .8s"><a href="index.html" aria-label="Sentinal Research home" style="display: inline-flex; width: 20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 22L13.5 2" stroke="{{t1}}" stroke-width="3.4" stroke-linecap="square"></path><circle cx="18" cy="18.5" r="3.1" stroke="{{acc}}" stroke-width="2.2"></circle></svg></a><span style="display: flex; flex-direction: column; font-weight: 600; font-size: 14px; line-height: 21px"><a class="u" href="research.html" aria-current="page" style="color: {{t1}}">Research</a><a class="u" href="projects.html" style="color: {{t2}}">Projects</a><a class="u" href="about.html" style="color: {{t2}}">About</a><a class="u" href="https://github.com/SentinalResearch" style="color: {{t2}}">GitHub</a></span></nav>
+<div role="group" aria-label="Theme" style="position: absolute; right: 32px; top: 28px; z-index: 2; display: flex; gap: 16px; font: 400 12px/1 'JetBrains Mono', monospace; opacity: {{fadeA}}; transition: opacity .8s"><sc-for list="{{themes}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="all: unset; cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 7px; color: {{o.fg}}"><i style="display: block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{o.ring}}"></i>{{o.t}}</button></sc-for></div>
+
+<p class="hide-s" style="position: absolute; right: 32px; top: 22%; width: 280px; margin: 0; font-size: 13px; line-height: 18px; color: {{t2}}; opacity: {{fadeB}}; transition: opacity 1s">Reproducibility of inference-time results, KV-cache systems and LLM evaluation.</p>
+<h1 aria-label="Research." style="position: absolute; left: 28px; right: 28px; bottom: 28px; margin: 0; font-weight: 700; font-size: clamp(84px, 13vw, 200px); line-height: 0.86; letter-spacing: -0.065em"><span style="display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em"><span aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: baseline; transform: translateY({{l1}}); transition: transform 1.1s cubic-bezier(.2,.8,.2,1)">Research<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width: .2em; height: .2em; margin-left: .04em; transform: scale({{dot}}); transition: transform .6s cubic-bezier(.3,1.6,.5,1)"><circle cx="12" cy="12" r="8.5" stroke="{{acc}}" stroke-width="6"></circle></svg></span></span></h1>
+</section>
+
+<section style="padding: 120px 32px 160px">
+<div style="border-top: 1px solid {{t1}}">
+<sc-for list="{{rows}}" as="p" hint-placeholder-count="6">
+<div style="border-bottom: 1px solid {{line}}; opacity: {{p.op}}; transform: translateY({{p.dy}}); transition: opacity .7s ease {{p.d}}, transform .7s cubic-bezier(.2,.7,.2,1) {{p.d}}">
+<button type="button" class="row" onClick="{{p.toggle}}" aria-expanded="{{p.open}}" style="all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 120px minmax(0, 1fr) 110px; gap: 24px; align-items: baseline; padding: 26px 0">
+<span style="font: 400 12px/18px 'JetBrains Mono', monospace; color: {{t3}}">{{p.date}}</span>
+<span style="display: flex; align-items: baseline; gap: 12px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.03em; color: {{t1}}">{{p.title}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex: none; transform: scale({{p.ring}}); transition: transform .4s cubic-bezier(.3,1.6,.5,1)"><circle cx="12" cy="12" r="8" stroke="{{acc}}" stroke-width="3.5"></circle></svg></span>
+<span style="font: 400 11px/18px 'JetBrains Mono', monospace; color: {{t3}}; text-align: right">{{p.kind}}</span>
+</button>
+<sc-if value="{{p.open}}" hint-placeholder-val="{{ false }}">
+<div class="row" style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 110px; gap: 24px; padding: 0 0 30px">
+<span style="font: 400 11px/18px 'JetBrains Mono', monospace; color: {{t3}}">{{p.where}}</span>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 620px">
+<p style="margin: 0; font-size: 15px; color: {{t2}}">{{p.summary}}</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">{{p.finding}}</p>
+<a class="u" href="{{p.href}}" style="font-weight: 600; font-size: 14px; color: {{acc}}">Open →</a>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="padding: 0 32px 32px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap">
+<span style="font-weight: 700; font-size: 32px; letter-spacing: -0.04em">Built in the open<span style="color: {{acc}}">.</span></span>
+<span style="display: flex; gap: 24px; flex-wrap: wrap; font: 400 12px/18px 'JetBrains Mono', monospace; color: {{t2}}"><a class="u" href="https://github.com/SentinalResearch">github.com/SentinalResearch</a><a class="u" href="mailto:hello@sentinalresearch.com">hello@sentinalresearch.com</a><span style="word-spacing: -0.35em">© 2026 Sentinal Research</span></span>
+</footer>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 0, theme: null, seen: {} , open: 0}; }
+  componentDidMount() {
+    this.rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = {};
+    if (this.rm) { this.setState({ k: 400, seen: all }); return; }
+    this.i = setInterval(() => this.setState({ k: this.state.k + 1 }), 60);
+    if (typeof IntersectionObserver === 'function') {
+      this.io = new IntersectionObserver((es) => {
+        const seen = { ...this.state.seen };
+        es.forEach((e) => { if (e.isIntersecting) seen[e.target.getAttribute('data-scene')] = 1; });
+        this.setState({ seen });
+      }, { threshold: 0.25 });
+      this.t = setTimeout(() => document.querySelectorAll('[data-scene]').forEach((el) => this.io.observe(el)), 50);
+    } else this.setState({ seen: all });
+  }
+  componentWillUnmount() { clearInterval(this.i); clearTimeout(this.t); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const k = this.state.k, seen = this.state.seen, rm = this.rm;
+    const theme = this.state.theme || this.props.theme || 'light', L = theme === 'light';
+    const C = L
+      ? { bg: '#f7f6f2', t1: '#0a0a0a', t2: '#4a4a46', t3: '#5e5e5a', ghost: '#b5b4ae', line: '#d9d8d2', acc: '#2a44e0', faint: '#cfcec8' }
+      : { bg: '#0a0a0a', t1: '#f2f2f0', t2: '#a6a6a2', t3: '#8a8a86', ghost: '#3a3a38', line: '#262626', acc: '#3d5afe', faint: '#2e2e2e' };
+    const themes = [['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => ({ t, on: v === theme ? 'true' : 'false', fg: v === theme ? C.t1 : C.t3, ring: v === theme ? C.acc : C.t3, pick: () => this.setState({ theme: v }) }));
+    const base = { ...C, themes, march: String(-k * 0.6), fadeA: k >= 16 ? '1' : '0', fadeB: k >= 24 ? '1' : '0', figY: k >= 24 ? '0px' : '24px', l1: k >= 3 ? '0%' : '105%', l2: k >= 3 ? '0%' : '105%', dot: k >= 22 ? '1' : '0' };
+    const R = [
+      ['2026', 'Separating knowing from luck in small code models', 'PAPER', 'Sentinal Research', 'Perturb the KV cache with short prefixes and decode greedily, so every change in outcome comes from the prefix, not from sampling.', '64 of 164 HumanEval+ tasks sit in a fragile middle, so pass@1 mixes skill with chance. Self-certainty and hidden-state probes predict the outcome at or near chance.'],
+      ['2026', 'Bit-reproducible greedy decoding, and how easily it breaks', 'NOTE', 'Sentinal Research', 'Greedy decoding in a pinned environment, checked across runs, GPUs and an OS reinstall.', '164 / 164 identical for Qwen3-1.7B. A library-version change alone drops that to 81.6 % and halves the measured effect.'],
+      ['04.12.2026', 'Coder-0: a small code model you can watch think', 'RELEASE', 'Sentinal Research', 'A fill-in-the-middle code model that records the step where each word was decided.', '28 steps per word, twelve blocks run twice, built to run locally.'],
+    ];
+    const LINK = ['knowing-or-luck.html', 'same-answer-twice.html', 'coder-0.html'];
+    const open = this.state.open;
+    const rows = R.map(([date, title, kind, where, summary, finding], i) => ({ date, title, kind, where, summary, finding, open: open === i, ring: open === i ? '1' : '0',
+      op: k >= 30 ? '1' : '0', dy: k >= 30 ? '0px' : '16px', d: (i * 0.07) + 's', toggle: () => this.setState({ open: open === i ? -1 : i }), href: LINK[i] }));
+    return { ...base, rows };
+  }
+}
+DC.mount(Component, {"theme": "light"});
+</script>
+</body>
+</html>

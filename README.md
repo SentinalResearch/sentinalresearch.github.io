@@ -1,18 +1,29 @@
-# Sentinal Research & Sentinal Product — Website
+# Sentinal Research — Website
 
-Static site for **Sentinal Research** and the **Sentinal** product page. Plain HTML, CSS and JS: no build step and no dependencies.
+Static site for **Sentinal Research**, an open research project. Plain HTML and JS: no build step and no dependencies.
 
 ```
-index.html            Sentinal Research landing page (mission, research scroll stage, projects)
-sentinal/index.html   Sentinal product page ("Know more →" from Sentinal Research)
-404.html              Not-found page
-assets/               site.css, research.js, sentinal.css, sentinal.js, favicons, og images
-.nojekyll             Tells GitHub Pages to serve files as-is
+index.html               Home
+research.html            Research (papers and notes)
+knowing-or-luck.html     Paper: Separating knowing from luck in small code models
+same-answer-twice.html   Note: Bit-reproducible greedy decoding
+projects.html            Projects
+sentinal.html            Sentinal
+coder-0.html             Coder-0 (with the playground)
+huginn.html              Huginn
+about.html               About
+404.html                 Not-found page
+sentinal/index.html      Redirect from the old /sentinal/ address
+assets/dc-lite.js        Small runtime that renders each page's template and animation
+assets/                  Favicons and social images
 ```
+
+Each page is generated from the design canvas: its markup lives in `<template id="dc-tpl">` and its animation logic in the
+`Component` class at the bottom of the page. `assets/dc-lite.js` renders the template with the values that class returns,
+so the site matches the design exactly. The light/dark choice is remembered across pages.
 
 ## Publish on GitHub Pages
-1. Push these files to the `main` branch of your GitHub repository.
-2. In the repo, go to **Settings → Pages → Build and deployment → Deploy from a branch → main / (root)**.
+Push to `main`; the workflow in `.github/workflows/static.yml` deploys the repository root.
 
 ## Local preview
 ```bash

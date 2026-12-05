@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coder-0 — Sentinal Research</title>
+<meta name="description" content="A small code model you can watch think. Released 04.12.2026.">
+<link rel="canonical" href="https://sentinalresearch.com/coder-0.html">
+<meta property="og:title" content="Coder-0 — Sentinal Research">
+<meta property="og:description" content="A small code model you can watch think. Released 04.12.2026.">
+<meta property="og:image" content="https://sentinalresearch.com/assets/og-research.png">
+<meta property="og:url" content="https://sentinalresearch.com/coder-0.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/favicon-research.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.u:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #3d5afe;outline-offset:2px}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:24px;align-items:baseline}
+.blend{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+@media(max-width:860px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hide-s{display:none!important}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: {{bg}}; color: {{t1}}; font-family: Archivo, system-ui, sans-serif; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-x: clip; transition: background .5s, color .5s">
+<section style="position: relative; height: 760px; overflow: hidden">
+<nav aria-label="Main" style="position: absolute; left: 32px; top: 28px; z-index: 2; display: flex; flex-direction: column; gap: 10px; opacity: {{fadeA}}; transition: opacity .8s"><a href="index.html" aria-label="Sentinal Research home" style="display: inline-flex; width: 20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 22L13.5 2" stroke="{{t1}}" stroke-width="3.4" stroke-linecap="square"></path><circle cx="18" cy="18.5" r="3.1" stroke="{{acc}}" stroke-width="2.2"></circle></svg></a><span style="display: flex; flex-direction: column; font-weight: 600; font-size: 14px; line-height: 21px"><a class="u" href="research.html" style="color: {{t2}}">Research</a><a class="u" href="projects.html" aria-current="page" style="color: {{t1}}">Projects</a><a class="u" href="about.html" style="color: {{t2}}">About</a><a class="u" href="https://github.com/SentinalResearch" style="color: {{t2}}">GitHub</a></span></nav>
+<div role="group" aria-label="Theme" style="position: absolute; right: 32px; top: 28px; z-index: 2; display: flex; gap: 16px; font: 400 12px/1 'JetBrains Mono', monospace; opacity: {{fadeA}}; transition: opacity .8s"><sc-for list="{{themes}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="all: unset; cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 7px; color: {{o.fg}}"><i style="display: block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{o.ring}}"></i>{{o.t}}</button></sc-for></div>
+
+<div class="hide-s" style="position: absolute; right: 32px; top: 22%; width: 280px; display: flex; flex-direction: column; gap: 10px; opacity: {{fadeB}}; transition: opacity 1s">
+<span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}">RELEASED 04.12.2026</span>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: {{t2}}">A small code model. It fills in the middle of your code, and shows every step behind every word.</p>
+<a class="u" href="#play" style="font-weight: 600; font-size: 14px">Open the playground ↓</a>
+</div>
+<h1 aria-label="Coder-0." style="position: absolute; left: 28px; right: 28px; bottom: 28px; margin: 0; font-weight: 700; font-size: clamp(84px, 13vw, 200px); line-height: 0.86; letter-spacing: -0.065em"><span style="display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em"><span aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: baseline; transform: translateY({{l1}}); transition: transform 1.1s cubic-bezier(.2,.8,.2,1)">Coder-0<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width: .2em; height: .2em; margin-left: .04em; transform: scale({{dot}}); transition: transform .6s cubic-bezier(.3,1.6,.5,1)"><circle cx="12" cy="12" r="8.5" stroke="{{acc}}" stroke-width="6"></circle></svg></span></span></h1>
+</section>
+
+<section data-scene="w" style="padding: 160px 32px 120px">
+<h2 style="margin: 0 0 -.12em; padding-bottom: .12em; font-weight: 700; font-size: clamp(56px, 8vw, 128px); line-height: 0.88; letter-spacing: -0.06em; overflow: hidden"><span style="display: block; transform: translateY({{wY}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">Watch it think<span style="color: {{acc}}">.</span></span></h2>
+<div class="two" style="margin-top: 56px; align-items: start">
+<div>
+<div style="display: flex; justify-content: space-between; font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; border-bottom: 1px solid {{line}}; padding-bottom: 10px"><span>recorded trace · day 0</span><span>word {{hw}} / 32</span></div>
+<pre style="margin: 18px 0 0; min-height: 8.6em; white-space: pre-wrap; font: 400 clamp(16px, 1.7vw, 22px)/1.7 'JetBrains Mono', monospace; color: {{t3}}">def mean(xs):
+    <sc-for list="{{hcode}}" as="c" hint-placeholder-count="8"><span style="color: {{c.fg}}; background: {{c.bg}}">{{c.t}}</span></sc-for><span style="display: inline-block; width: 2px; height: 1.05em; vertical-align: -3px; background: {{acc}}"></span>
+    return total / len(xs)</pre>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; border-bottom: 1px solid {{line}}; padding-bottom: 10px"><span>writes <b style="color: {{t1}}; font-weight: 500">{{htok}}</b></span><span>{{hat}}</span></div>
+<span style="font-weight: 700; font-size: clamp(64px, 7vw, 104px); line-height: 1; letter-spacing: -0.06em">{{hsure}}<small style="font-size: .26em; letter-spacing: 0; color: {{t3}}; font-weight: 500; margin-left: 6px">% sure</small></span>
+<div style="display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{hstrip}}" as="s" hint-placeholder-count="28"><i style="display: block; height: 40px; background: {{s.c}}; margin-left: {{s.ml}}"></i></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}"><span>read</span><span>round 1</span><span>round 2</span><span>write</span></div>
+<p style="margin: 6px 0 0; font-size: 15px; color: {{hvfg}}; min-height: 2.9em">{{hverdict}}</p>
+</div>
+</div>
+</section>
+
+<section id="play" data-scene="p" style="padding: 80px 32px 120px">
+<h2 style="margin: 0 0 -.12em; padding-bottom: .12em; font-weight: 700; font-size: clamp(56px, 8vw, 128px); line-height: 0.88; letter-spacing: -0.06em; overflow: hidden"><span style="display: block; transform: translateY({{pY}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">Playground<span style="color: {{acc}}">.</span></span></h2>
+<p style="margin: 20px 0 0; font-size: 15px; color: {{t2}}">Give it a gap. Click any word it writes.</p>
+<div role="group" aria-label="Examples" style="margin-top: 36px; display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="all: unset; cursor: pointer; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: 400 13px/1 'JetBrains Mono', monospace">{{c.t}}</button></sc-for>
+</div>
+<div class="two" style="margin-top: 28px; align-items: start">
+<div style="border-top: 1px solid {{t1}}; border-bottom: 1px solid {{line}}; padding: 20px 0">
+<div style="display: flex; justify-content: space-between; font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; margin-bottom: 12px"><span>python · fill the middle</span><span>{{pkind}}</span></div>
+<pre style="margin: 0; min-height: 10em; white-space: pre-wrap; font: 400 16px/1.8 'JetBrains Mono', monospace; color: {{t3}}">{{pre}}<sc-for list="{{toks}}" as="t" hint-placeholder-count="12"><button type="button" onClick="{{t.pick}}" aria-label="{{t.aria}}" style="all: unset; cursor: pointer; white-space: pre; color: {{t.fg}}; background: {{t.bg}}; border-bottom: 2px solid {{t.ul}}">{{t.x}}</button></sc-for>{{suf}}</pre>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 20px">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}">word {{sWord}} · decided at {{sAt}}</span>
+<span style="font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.06em">{{sSure}}<small style="font-size: .26em; letter-spacing: 0; color: {{t3}}; font-weight: 500; margin-left: 6px">% sure</small></span>
+<div style="display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px">
+<sc-for list="{{sStrip}}" as="s" hint-placeholder-count="28"><i style="display: block; height: 28px; background: {{s.c}}; margin-left: {{s.ml}}"></i></sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; color: {{t2}}">Decided in {{sStage}}.{{sPast}}</p>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 15px; color: {{t2}}">Words it was less sure of are underlined. Click one to see how sure it was and where it decided.</p>
+</sc-if>
+</div>
+</div>
+<p style="margin: 20px 0 0; font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}">Offline replay. mean() is the recorded day-0 trace; the other three are illustrative.</p>
+</section>
+
+<section data-scene="h" style="padding: 80px 32px 120px">
+<h2 style="margin: 0 0 -.12em; padding-bottom: .12em; font-weight: 700; font-size: clamp(56px, 8vw, 128px); line-height: 0.88; letter-spacing: -0.06em; overflow: hidden"><span style="display: block; transform: translateY({{hY}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">How it works<span style="color: {{acc}}">.</span></span></h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: 1fr 6fr 1fr; gap: 24px">
+<div><div style="display: flex; gap: 2px; height: 48px; margin-bottom: 16px"><i style="flex: 1; background: {{t1}}"></i><i style="flex: 1; background: {{t1}}"></i></div><b style="font-size: 19px">Read</b><p style="margin: 4px 0 0; font-size: 13px; color: {{t2}}">The code around the gap.</p></div>
+<div><div style="display: flex; gap: 2px; height: 48px; margin-bottom: 16px"><sc-for list="{{mid}}" as="m" hint-placeholder-count="24"><i style="flex: 1; background: {{m.c}}; margin-left: {{m.ml}}; transition: background .6s"></i></sc-for></div><b style="font-size: 19px">Think, twice</b><p style="margin: 4px 0 0; font-size: 13px; color: {{t2}}">Twelve blocks run twice. Most words settle in the second round.</p></div>
+<div><div style="display: flex; gap: 2px; height: 48px; margin-bottom: 16px"><i style="flex: 1; background: {{acc}}"></i><i style="flex: 1; background: {{acc}}"></i></div><b style="font-size: 19px">Write</b><p style="margin: 4px 0 0; font-size: 13px; color: {{t2}}">Names are pinned down last.</p></div>
+</div>
+<div style="margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div style="border-top: 1px solid {{t1}}; padding-top: 14px"><b style="display: block; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.05em">{{f.b}}</b><span style="font-size: 13px; color: {{t2}}">{{f.s}}</span></div></sc-for>
+</div>
+<a class="u" href="https://github.com/SentinalResearch" style="display: inline-block; margin-top: 64px; font-weight: 600; font-size: 17px">Coder-0 on GitHub →</a>
+</section>
+
+<footer style="padding: 0 32px 32px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap">
+<span style="font-weight: 700; font-size: 32px; letter-spacing: -0.04em">Built in the open<span style="color: {{acc}}">.</span></span>
+<span style="display: flex; gap: 24px; flex-wrap: wrap; font: 400 12px/18px 'JetBrains Mono', monospace; color: {{t2}}"><a class="u" href="https://github.com/SentinalResearch">github.com/SentinalResearch</a><a class="u" href="mailto:hello@sentinalresearch.com">hello@sentinalresearch.com</a><span style="word-spacing: -0.35em">© 2026 Sentinal Research</span></span>
+</footer>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 0, theme: null, seen: {} , ex: 0, at: 30, sel: 15}; }
+  componentDidMount() {
+    this.rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = {"w": 1, "p": 1, "h": 1};
+    if (this.rm) { this.setState({ k: 400, seen: all }); return; }
+    this.i = setInterval(() => this.setState({ k: this.state.k + 1 }), 60);
+    if (typeof IntersectionObserver === 'function') {
+      this.io = new IntersectionObserver((es) => {
+        const seen = { ...this.state.seen };
+        es.forEach((e) => { if (e.isIntersecting) seen[e.target.getAttribute('data-scene')] = 1; });
+        this.setState({ seen });
+      }, { threshold: 0.25 });
+      this.t = setTimeout(() => document.querySelectorAll('[data-scene]').forEach((el) => this.io.observe(el)), 50);
+    } else this.setState({ seen: all });
+  }
+  componentWillUnmount() { clearInterval(this.i); clearTimeout(this.t); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const k = this.state.k, seen = this.state.seen, rm = this.rm;
+    const theme = this.state.theme || this.props.theme || 'light', L = theme === 'light';
+    const C = L
+      ? { bg: '#f7f6f2', t1: '#0a0a0a', t2: '#4a4a46', t3: '#5e5e5a', ghost: '#b5b4ae', line: '#d9d8d2', acc: '#2a44e0', faint: '#cfcec8' }
+      : { bg: '#0a0a0a', t1: '#f2f2f0', t2: '#a6a6a2', t3: '#8a8a86', ghost: '#3a3a38', line: '#262626', acc: '#3d5afe', faint: '#2e2e2e' };
+    const themes = [['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => ({ t, on: v === theme ? 'true' : 'false', fg: v === theme ? C.t1 : C.t3, ring: v === theme ? C.acc : C.t3, pick: () => this.setState({ theme: v }) }));
+    const base = { ...C, themes, march: String(-k * 0.6), fadeA: k >= 16 ? '1' : '0', fadeB: k >= 24 ? '1' : '0', figY: k >= 24 ? '0px' : '24px', l1: k >= 3 ? '0%' : '105%', l2: k >= 3 ? '0%' : '105%', dot: k >= 22 ? '1' : '0' };
+    const P = ['prelude0', 'prelude1']; for (let j = 0; j < 12; j++) P.push('core' + j + '.L1'); for (let j = 0; j < 12; j++) P.push('core' + j + '.L2'); P.push('coda0', 'coda1');
+    const stage = (n) => n < 2 ? 'read' : n < 14 ? 'round 1' : n < 26 ? 'round 2' : 'write';
+    const strip = (at, h) => P.map((x, i) => ({ c: i === at ? C.acc : i > at ? C.t1 : C.faint, ml: i === 2 || i === 14 || i === 26 ? '5px' : '0' }));
+    const vis = (s) => s.replace(/ /g, '·').replace(/\n/g, '↵');
+    const T = [['total',.50,'coda0'],[' =',.97,'core0.L2'],[' ',.69,'coda1'],['0',.99,'core9.L2'],['\n',.82,'core10.L2'],['   ',.94,'coda0'],[' for',.85,'core6.L2'],[' x',.72,'core8.L2'],[' in',1,'core8.L2'],[' xs',.99,'coda1'],[':\n',.75,'core5.L2'],['       ',.97,'core8.L2'],[' total',.96,'coda0'],[' +=',.94,'core1.L2'],[' x',.97,'core9.L2'],['\n',.66,'coda1'],['   ',.84,'core10.L2'],[' return',.84,'core2.L2'],[' total',.96,'coda0'],[' /',.68,'core7.L2'],[' len',.94,'core6.L2'],['(xs',.98,'coda1'],[')\n\n',.39,'core10.L2'],['def',.65,'core11.L2'],[' mean',.21,'coda1'],['(xs',.44,'coda1'],['):\n',.70,'core7.L2'],['   ',.94,'core8.L2'],[' total',.71,'coda0'],[' =',.98,'core11.L1'],[' ',.81,'core9.L2'],['0',.99,'core8.L2']];
+    const STOP = 15;
+
+    /* recorded trace, looping */
+    const cyc = Math.floor(k / 6) % (STOP + 12), h = rm ? STOP : Math.min(cyc, STOP), cur = T[h], hat = P.indexOf(cur[2]);
+    const hcode = T.slice(0, h + 1).map(([x], i) => ({ t: x, fg: C.t1, bg: i === h ? (L ? '#dfe3fb' : '#1c2a55') : 'transparent' }));
+
+    /* playground */
+    const KW = new Set(['def', 'return', 'for', 'in', 'if', 'with', 'as', 'and', 'or', 'not', 'open', 'len', 'max', 'min', 'join']);
+    const seed = (s) => { let x = 7; for (const c of s) x = (x * 31 + c.charCodeAt(0)) % 2147483647; return () => (x = x * 16807 % 2147483647) / 2147483647; };
+    const tokens = (code, names) => { const r = seed(code), out = [];
+      for (const m of code.matchAll(/\n+ *(?=\n)|\n| +(?=[^ ])| ?[A-Za-z_]\w*| ?\d+| ?[^\w\s]{1,2}/g)) { const s = m[0], w = s.trim(); let p, st;
+        if (!w) { p = .82 + r() * .16; st = 'core' + (8 + Math.floor(r() * 3)) + '.L2'; }
+        else if (names.includes(w)) { p = .4 + r() * .5; st = 'coda' + (r() < .5 ? 0 : 1); }
+        else if (KW.has(w)) { p = .84 + r() * .15; st = 'core' + Math.floor(r() * 12) + '.L2'; }
+        else if (/^\W+$/.test(w)) { p = .7 + r() * .29; st = 'core' + Math.floor(r() * 12) + '.L2'; }
+        else { p = .45 + r() * .45; st = r() < .6 ? 'coda' + (r() < .5 ? 0 : 1) : 'core' + (6 + Math.floor(r() * 6)) + '.L2'; }
+        out.push([s, +p.toFixed(2), st]); } return out; };
+    const EX = [
+      { t: 'mean(xs)', d: 'recorded', pre: 'def mean(xs):\n    ', suf: '\n    return total / len(xs)', toks: T, stop: STOP },
+      { t: 'is_palindrome(s)', d: 'illustrative', pre: 'def is_palindrome(s):\n    ', suf: '', code: "s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]", names: ['s', 'c', 'lower', 'isalnum'] },
+      { t: 'clamp(x, lo, hi)', d: 'illustrative', pre: 'def clamp(x, lo, hi):\n    ', suf: '', code: 'return max(lo, min(x, hi))', names: ['x', 'lo', 'hi'] },
+      { t: 'word_counts(path)', d: 'illustrative', pre: 'def word_counts(path):\n    ', suf: '\n    return counts', code: 'counts = {}\n    with open(path) as f:\n        for line in f:\n            for word in line.split():\n                counts[word] = counts.get(word, 0) + 1', names: ['counts', 'path', 'f', 'line', 'word', 'split', 'get'] }
+    ];
+    const ex = EX[this.state.ex], tk = ex.toks || tokens(ex.code, ex.names), stop = ex.stop !== undefined ? ex.stop : tk.length - 1;
+    const shown = rm ? tk.length : Math.min(tk.length, Math.max(0, k - this.state.at));
+    const sel = this.state.sel;
+    const toks = tk.slice(0, shown).map(([x, p, st], i) => ({ x, aria: 'Word ' + (i + 1) + ', ' + Math.round(p * 100) + ' % sure',
+      fg: i > stop ? C.t3 : C.t1, bg: i === sel ? (L ? '#dfe3fb' : '#1c2a55') : 'transparent', ul: p < .6 ? C.acc : 'transparent',
+      pick: () => this.setState({ sel: i }) }));
+    const chips = EX.map((e, i) => { const on = i === this.state.ex; return { t: e.t, on: on ? 'true' : 'false', bg: on ? C.t1 : 'transparent', fg: on ? C.bg : C.t2, bd: on ? C.t1 : C.line,
+      pick: () => this.setState({ ex: i, at: this.state.k, sel: -1 }) }; });
+    const s = sel >= 0 && sel < tk.length ? tk[sel] : null, sAtI = s ? P.indexOf(s[2]) : 0;
+
+    const cnt = P.map((n) => T.filter((t) => t[2] === n).length);
+    const mid = cnt.slice(2, 26).map((c, i) => ({ c: seen.h && c ? (c > 2 ? C.t1 : C.t3) : C.faint, ml: i === 12 ? '8px' : '0' }));
+
+    return { ...base,
+      hw: String(h + 1), hcode, htok: vis(cur[0]), hat: 'decided at ' + cur[2], hsure: String(Math.round(cur[1] * 100)), hstrip: strip(hat),
+      hverdict: h === STOP ? 'Should have stopped here. “Done” lost to a new line by a narrow margin.' : 'Decided in ' + stage(hat) + '.', hvfg: h === STOP ? C.acc : C.t2,
+      chips, pre: ex.pre, suf: shown >= tk.length ? ex.suf : '', toks, pkind: ex.d,
+      hasSel: !!s, noSel: !s, sWord: String(sel + 1), sAt: s ? s[2] : '', sSure: s ? String(Math.round(s[1] * 100)) : '', sStrip: strip(sAtI), sStage: stage(sAtI), sPast: s && sel > stop ? ' Past the point where it should have stopped.' : '',
+      mid, facts: [{ b: '28', s: 'steps of thought per word' }, { b: '2×', s: 'twelve blocks, run twice' }, { b: 'FIM', s: 'fill-in-the-middle code' }, { b: 'Local', s: 'built to run on your machine' }],
+      wY: seen.w ? '0%' : '100%', pY: seen.p ? '0%' : '100%', hY: seen.h ? '0%' : '100%' };
+  }
+}
+DC.mount(Component, {"theme": "light"});
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huginn — Sentinal Research</title>
+<meta name="description" content="A learning-first code editor. You write the code; local models help you understand it.">
+<link rel="canonical" href="https://sentinalresearch.com/huginn.html">
+<meta property="og:title" content="Huginn — Sentinal Research">
+<meta property="og:description" content="A learning-first code editor. You write the code; local models help you understand it.">
+<meta property="og:image" content="https://sentinalresearch.com/assets/og-research.png">
+<meta property="og:url" content="https://sentinalresearch.com/huginn.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/favicon-research.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.u:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #3d5afe;outline-offset:2px}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:end}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:24px;align-items:baseline}
+.blend{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+@media(max-width:860px){.two{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hide-s{display:none!important}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="background: {{bg}}; color: {{t1}}; font-family: Archivo, system-ui, sans-serif; font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-x: clip; transition: background .5s, color .5s">
+<section style="position: relative; height: 760px; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 24 24" class="blend" style="position: absolute; right: -6%; top: 50%; height: 120%; transform: translateY(-50%) scale({{hScale}}); opacity: {{hOp}}; transition: transform 2.4s cubic-bezier(.2,.8,.2,1), opacity 1.6s"><circle cx="16.4" cy="16.4" r="5" fill="{{acc}}"></circle><circle cx="9.6" cy="9.6" r="7.4" fill="{{hPaper}}"></circle></svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, {{bg}} 90%), linear-gradient(90deg, {{bg}} 0, transparent 7%, transparent 93%, {{bg}} 100%)"></div>
+<nav aria-label="Main" style="position: absolute; left: 32px; top: 28px; z-index: 2; display: flex; flex-direction: column; gap: 10px; opacity: {{fadeA}}; transition: opacity .8s"><a href="index.html" aria-label="Sentinal Research home" style="display: inline-flex; width: 20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 22L13.5 2" stroke="{{t1}}" stroke-width="3.4" stroke-linecap="square"></path><circle cx="18" cy="18.5" r="3.1" stroke="{{acc}}" stroke-width="2.2"></circle></svg></a><span style="display: flex; flex-direction: column; font-weight: 600; font-size: 14px; line-height: 21px"><a class="u" href="research.html" style="color: {{t2}}">Research</a><a class="u" href="projects.html" aria-current="page" style="color: {{t1}}">Projects</a><a class="u" href="about.html" style="color: {{t2}}">About</a><a class="u" href="https://github.com/SentinalResearch" style="color: {{t2}}">GitHub</a></span></nav>
+<div role="group" aria-label="Theme" style="position: absolute; right: 32px; top: 28px; z-index: 2; display: flex; gap: 16px; font: 400 12px/1 'JetBrains Mono', monospace; opacity: {{fadeA}}; transition: opacity .8s"><sc-for list="{{themes}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="all: unset; cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 7px; color: {{o.fg}}"><i style="display: block; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid {{o.ring}}"></i>{{o.t}}</button></sc-for></div>
+<div class="hide-s" style="position: absolute; right: 32px; bottom: 40px; width: 300px; display: flex; flex-direction: column; gap: 8px; opacity: {{fadeB}}; transition: opacity 1s; z-index: 1"><span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}">IN DEVELOPMENT · MACOS · 0.1.0</span><p style="margin: 0; font-size: 13px; line-height: 18px; color: {{t2}}">A learning-first code editor, named after Odin's raven of thought. You write the code; local models help you understand it.</p></div>
+<h1 aria-label="Huginn" style="position: absolute; left: 28px; bottom: 28px; margin: 0; font-weight: 800; font-size: clamp(84px, 13vw, 200px); line-height: 0.86; letter-spacing: -0.06em">
+<span style="display: block; overflow: hidden; padding-bottom: .06em"><span aria-hidden="true" style="display: block; transform: translateY({{l1}}); transition: transform 1.1s cubic-bezier(.2,.8,.2,1)">Huginn</span></span></h1>
+</section>
+<section data-scene="a" style="padding: 120px 32px 40px">
+<div class="two" style="align-items: start">
+<h2 style="margin: 0 0 -.12em; padding-bottom: .12em; overflow: hidden; font-weight: 700; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; letter-spacing: -0.055em"><span style="display: block; transform: translateY({{aY}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">How it helps<span style="color: {{acc}}">.</span></span></h2>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 10px; opacity: {{aO}}; transition: opacity 1s .2s"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid {{line}}"><span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; padding-top: 6px">01</span><span><b style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">You write</b><br><span style="font-size: 14px; color: {{t2}}">The code is yours. Ghost text helps at three levels: full line, hint, or off.</span></span></div><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid {{line}}"><span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; padding-top: 6px">02</span><span><b style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">The mentor asks</b><br><span style="font-size: 14px; color: {{t2}}">Press ⌘K to ask about the open file. Answers stream in, about your code.</span></span></div><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid {{line}}"><span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}; padding-top: 6px">03</span><span><b style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Local models</b><br><span style="font-size: 14px; color: {{t2}}">Ollama, LM Studio or any OpenAI-compatible server, on your own machine.</span></span></div><div class="blend" style="position: relative; height: 230px; margin: 0 -24px">
+<sc-for list="{{gHl}}" as="h" hint-placeholder-count="1"><i style="position: absolute; left: 36px; top: {{h.y}}; height: 20px; width: {{h.w}}; border-radius: 6px; background: {{mark}}; transition: width .6s cubic-bezier(.2,.8,.2,1)"></i></sc-for>
+<sc-for list="{{gToks}}" as="t" hint-placeholder-count="20"><i style="position: absolute; left: {{t.x}}; top: {{t.y}}; height: 10px; width: {{t.w}}; border-radius: 5px; background: {{t.c}}; opacity: {{t.o}}; transition: width .2s linear"></i></sc-for>
+<span style="position: absolute; right: 30px; top: {{gBubbleY}}; max-width: 200px; padding: 8px 12px; border-radius: 10px; background: {{gBubbleBg}}; font-size: 12px; line-height: 16px; color: {{t1}}; opacity: {{gBubble}}; transform: translateY({{gBubbleDy}}); transition: opacity .4s, transform .4s">Why does this loop start at 1?</span>
+</div><span style="font: 400 11px/16px 'JetBrains Mono', monospace; color: {{t3}}">you write; the mentor asks</span></div>
+</div>
+</section>
+<section data-scene="b" style="padding: 120px 32px 160px">
+<div class="two" style="align-items: start">
+<h2 style="margin: 0 0 -.12em; padding-bottom: .12em; overflow: hidden; font-weight: 700; font-size: clamp(48px, 6vw, 96px); line-height: 0.9; letter-spacing: -0.055em"><span style="display: block; transform: translateY({{bY}}); transition: transform 1s cubic-bezier(.2,.8,.2,1)">Get it<span style="color: {{acc}}">.</span></span></h2>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 10px; opacity: {{bO}}; transition: opacity 1s .2s"><p style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 500">Huginn 0.1.0 runs on macOS with Apple silicon.</p><a class="u" href="https://github.com/SentinalResearch" style="font-weight: 600">Follow on GitHub →</a></div>
+</div>
+</section>
+<footer style="padding: 0 32px 32px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap">
+<span style="font-weight: 700; font-size: 32px; letter-spacing: -0.04em">Built in the open<span style="color: {{acc}}">.</span></span>
+<span style="display: flex; gap: 24px; flex-wrap: wrap; font: 400 12px/18px 'JetBrains Mono', monospace; color: {{t2}}"><a class="u" href="https://github.com/SentinalResearch">github.com/SentinalResearch</a><a class="u" href="mailto:hello@sentinalresearch.com">hello@sentinalresearch.com</a><span style="word-spacing: -0.35em">© 2026 Sentinal Research</span></span>
+</footer>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 0, theme: null, seen: {} }; }
+  componentDidMount() {
+    this.rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = {"a": 1, "b": 1};
+    if (this.rm) { this.setState({ k: 400, seen: all }); return; }
+    this.i = setInterval(() => this.setState({ k: this.state.k + 1 }), 60);
+    if (typeof IntersectionObserver === 'function') {
+      this.io = new IntersectionObserver((es) => {
+        const seen = { ...this.state.seen };
+        es.forEach((e) => { if (e.isIntersecting) seen[e.target.getAttribute('data-scene')] = 1; });
+        this.setState({ seen });
+      }, { threshold: 0.25 });
+      this.t = setTimeout(() => document.querySelectorAll('[data-scene]').forEach((el) => this.io.observe(el)), 50);
+    } else this.setState({ seen: all });
+  }
+  componentWillUnmount() { clearInterval(this.i); clearTimeout(this.t); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const k = this.state.k, seen = this.state.seen, rm = this.rm;
+    const theme = this.state.theme || this.props.theme || 'light', L = theme === 'light';
+    const C = L
+      ? { bg: '#f7f6f2', t1: '#0a0a0a', t2: '#4a4a46', t3: '#5e5e5a', ghost: '#b5b4ae', line: '#d9d8d2', acc: '#2a44e0', faint: '#cfcec8' }
+      : { bg: '#0a0a0a', t1: '#f2f2f0', t2: '#a6a6a2', t3: '#8a8a86', ghost: '#3a3a38', line: '#262626', acc: '#3d5afe', faint: '#2e2e2e' };
+    const themes = [['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => ({ t, on: v === theme ? 'true' : 'false', fg: v === theme ? C.t1 : C.t3, ring: v === theme ? C.acc : C.t3, pick: () => this.setState({ theme: v }) }));
+    const base = { ...C, themes, march: String(-k * 0.6), fadeA: k >= 16 ? '1' : '0', fadeB: k >= 24 ? '1' : '0', figY: k >= 24 ? '0px' : '24px', l1: k >= 3 ? '0%' : '105%', l2: k >= 3 ? '0%' : '105%', dot: k >= 22 ? '1' : '0' };
+    const gC = Math.floor(k / 3) % 120; let sd2 = 5; const r2 = () => (sd2 = (sd2 * 16807) % 2147483647) / 2147483647;
+    const gToks = []; let ga = 0;
+    for (let i = 0; i < 6; i++) { let x = 44 + (i % 3 === 1 ? 32 : i % 3 === 2 ? 64 : 0); const n2 = 2 + Math.floor(r2() * 3);
+      for (let j = 0; j < n2; j++) { const w = 13 * (2 + Math.floor(r2() * 6)), kw = j === 0 && i % 3 === 0, p = Math.max(0, Math.min(1, (gC - ga) / 3));
+        gToks.push({ x: x + 'px', y: (36 + i * 30) + 'px', w: Math.round(w * p) + 'px', c: kw ? C.acc : C.t1, o: kw ? '0.6' : '0.18' }); x += w + 8; ga += 4; } }
+    const hlOn = gC > ga + 4;
+    const gHl = [{ y: (36 + 3 * 30 - 5) + 'px', w: hlOn ? '62%' : '0px' }];
+    return { ...base, gToks, gHl, mark: L ? 'rgba(236,208,74,.42)' : 'rgba(236,208,74,.22)', gBubble: hlOn ? '1' : '0', gBubbleDy: hlOn ? '0px' : '8px', gBubbleY: (36 + 3 * 30 - 46) + 'px', gBubbleBg: L ? '#fdfcfa' : '#1e1e1c', hInk: L ? '#e4e3dd' : '#1e1e1c', hPaper: L ? '#1c1b19' : '#ecebe6', hOp: k >= 4 ? (L ? '0.07' : '0.1') : '0', hScale: k >= 4 ? '1' : '1.08', aY: seen.a ? '0%' : '100%', aO: seen.a ? '1' : '0', bY: seen.b ? '0%' : '100%', bO: seen.b ? '1' : '0' };
+  }
+}
+DC.mount(Component, {"theme": "light"});
+</script>
+</body>
+</html>
