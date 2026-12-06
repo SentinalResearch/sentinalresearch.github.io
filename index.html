@@ -134,9 +134,9 @@ class Component extends DCLogic {
         return out;
       };
       // the largest size that fits in open space, trying a few spots (preferred spot first)
-      const nar = W < 700, xs = nar ? [0.5, 0.45, 0.55] : [0.3, 0.26, 0.34, 0.38, 0.22, 0.42], ys = nar ? [0.4, 0.46, 0.34, 0.52] : [0.3, 0.26, 0.34, 0.22, 0.38, 0.42];
+      const nar = W < 700, xs = nar ? [0.5, 0.45, 0.55] : [0.58, 0.61, 0.55, 0.64, 0.67], ys = nar ? [0.4, 0.46, 0.34, 0.52] : [0.4, 0.36, 0.44, 0.32, 0.48];
       let Sz = nar ? Math.min(W * 0.72, H * 0.42) : Math.min(H * 0.6, W * 0.34), mcx = W * xs[0], mcy = H * ys[0], tg = null;
-      for (let i = 0; i < 16 && !tg; i++, Sz *= 0.92) for (const fy of ys) { for (const fx of xs) { const t2 = shape(Sz, W * fx, H * fy); if (t2.every((q) => clearAt(q.x, q.y) > (nar ? 0.95 : 0.8))) { tg = t2; mcx = W * fx; mcy = H * fy; break; } } if (tg) break; }
+      for (let i = 0; i < 16 && !tg; i++, Sz *= 0.92) for (const fy of ys) { for (const fx of xs) { const t2 = shape(Sz, W * fx, H * fy); if (t2.every((q) => clearAt(q.x, q.y) > 0.9)) { tg = t2; mcx = W * fx; mcy = H * fy; break; } } if (tg) break; }
       if (!tg) tg = shape(Sz, mcx, mcy);
       tg.forEach((q, i) => { q.c = clearAt(q.x, q.y); q.i = i; });
       pts.forEach((p) => { p.mark = tg.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < GAP * 0.5) ? 1 : 0; });
